@@ -56,8 +56,8 @@
     "THINK ABOUT: How do greetings change between formal and informal settings?":"فکر کن: احوال‌پرسی در موقعیت رسمی و غیررسمی چه تفاوتی دارد؟",
     "THINK":"فکر کن","GLOBAL":"جهانی","SPEAK":"سخن بگو","BRAVE":"جسور باش","Aa":"الف‌ـ‌الف","THE":"","STUDENT":"دانش‌آموز","EDIT":"نشریه","TRY":"تلاش کن","REPEAT":"تکرار کن","YOUR":"تو","VOICE":"صدا","MATTERS.":"اهمیت دارد."
   };
-  let language="en";
-  try{language=localStorage.getItem("kc-language")==="fa"?"fa":"en"}catch(_){}
+  let language="fa";
+  try{const savedLanguage=localStorage.getItem("kc-language");if(savedLanguage==="fa"||savedLanguage==="en")language=savedLanguage}catch(_){}
   const original=new WeakMap();
   function translate(){
     document.documentElement.lang=language;
