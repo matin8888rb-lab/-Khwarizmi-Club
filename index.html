@@ -64,12 +64,13 @@
         <div class="quick-discover"><a href="#hall">Hall of Fame <span>↗</span></a><a href="#mystery">Mystery English <span>↗</span></a><a href="#voices">Student Voices <span>↗</span></a><a href="#global">Global Corner <span>↗</span></a></div>
       </section>
       <section class="quote-band"><span class="section-kicker">A THOUGHT TO TAKE WITH YOU</span><blockquote>“One language sets you in a corridor for life. Two languages open every door along the way.”</blockquote><span class="quote-credit">— FRANK SMITH</span></section>
-      <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">K<span>.</span></span><span class="brand-name">KHWARIZMI <b>CLUB</b></span></a><span data-en="LEARN BEYOND LIMITS. SPEAK WITHOUT BORDERS." data-fa="فراتر از محدودیت‌ها بیاموز؛ بدون مرز سخن بگو.">LEARN BEYOND LIMITS. SPEAK WITHOUT BORDERS.</span><span>© 2026 KHWARIZMI CLUB</span></footer>
+      <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">K<span>.</span></span><span class="brand-name">KHWARIZMI <b>CLUB</b></span></a><span data-en="LEARN BEYOND LIMITS. SPEAK WITHOUT BORDERS." data-fa="فراتر از محدودیت‌ها بیاموز؛ بدون مرز سخن بگو.">LEARN BEYOND LIMITS. SPEAK WITHOUT BORDERS.</span><a class="footer-admin-link" href="#admin" data-en="Club management" data-fa="مدیریت باشگاه">Club management</a><span>© 2026 KHWARIZMI CLUB</span></footer>
     </section>
     <section class="page subpage" id="magazine" data-page="magazine">
       <div class="subpage-head"><div class="section-kicker">01 / THE STUDENT EDIT</div><h1>Stories worth<br><em>passing on.</em></h1><p>A space for student writing, curious perspectives and ideas from around the world.</p></div>
       <div class="editorial-feature"><div class="editorial-art"><span class="editorial-letters">VOICE<br><i>°</i></span><span class="art-caption">VOL. 01 — THE FIRST ISSUE</span></div><div class="editorial-copy"><span class="tag">EDITOR'S PICK · COMING SOON</span><h2>The first page is yours.</h2><p>Every great magazine begins with a voice willing to say something. This space will feature stories, reviews, interviews and creative work from our club members.</p><a class="button button-dark" href="#join">Become a contributor ↗</a></div></div>
       <div class="empty-note"><span>✳</span><div><b>THE EDITORIAL DESK IS OPENING</b><p>Student submissions will appear here after editorial review.</p></div></div>
+      <div class="content-feed" id="publishedPosts" aria-live="polite"></div>
     </section>
     <section class="page subpage" id="lab" data-page="lab">
       <div class="subpage-head"><div class="section-kicker">02 / EXPERIMENT · EXPLORE · IMPROVE</div><h1>Welcome to the<br><em>English Lab.</em></h1><p>Small experiments. Real progress. Give your English a workout.</p></div>
@@ -83,7 +84,7 @@
     </section>
     <section class="page subpage" id="events" data-page="events">
       <div class="subpage-head"><div class="section-kicker">04 / WHAT'S HAPPENING</div><h1>Make room for<br><em>something new.</em></h1><p>Challenges, club sessions and moments worth remembering.</p></div>
-      <div class="event-empty"><span class="event-date">NEXT CHAPTER / 001</span><div class="event-symbol">✳</div><h2>Our first club event is on its way.</h2><p>Check back for upcoming activities and announcements.</p></div>
+      <div class="content-feed" id="publicEvents" aria-live="polite"><div class="event-empty"><span class="event-date">NEXT CHAPTER / 001</span><div class="event-symbol">✳</div><h2>Our first club event is on its way.</h2><p>Check back for upcoming activities and announcements.</p></div></div>
     </section>
     <section class="page subpage" id="join" data-page="join">
       <div class="subpage-head"><div class="section-kicker">05 / BE PART OF IT</div><h1>Your voice belongs<br><em>here.</em></h1><p>Khwarizmi Club grows when students bring their curiosity, ideas and energy.</p></div>
@@ -128,7 +129,47 @@
         <article class="global-card global-green"><span>TRAVEL THROUGH WORDS / 002</span><h2 data-en="Greetings matter." data-fa="سلام و احوال‌پرسی اهمیت دارد.">Greetings matter.</h2><p data-en="Greetings can show respect, warmth, distance or familiarity. The right phrase depends on the person and the situation." data-fa="احوال‌پرسی می‌تواند احترام، صمیمیت یا فاصله را نشان دهد. عبارت مناسب به شخص و موقعیت بستگی دارد.">Greetings can show respect, warmth, distance or familiarity. The right phrase depends on the person and the situation.</p><b data-en="THINK ABOUT: How do greetings change between formal and informal settings?" data-fa="فکر کن: احوال‌پرسی در موقعیت رسمی و غیررسمی چه تفاوتی دارد؟">THINK ABOUT: How do greetings change between formal and informal settings?</b></article>
       </div>
     </section>
+  
+    <section class="page subpage admin-page" id="admin" data-page="admin">
+      <div class="subpage-head"><div class="section-kicker">KHWARIZMI CLUB / PRIVATE AREA</div><h1>Club <em>management.</em></h1><p>Sign in with an approved club administrator account to manage published stories and events.</p></div>
+      <div class="admin-shell">
+        <form class="admin-login" id="adminLoginForm">
+          <h2>Administrator sign in</h2>
+          <label for="adminEmail">Email address</label><input id="adminEmail" name="email" type="email" autocomplete="username" required>
+          <label for="adminPassword">Password</label><input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-dark" type="submit">Sign in ↗</button>
+          <p class="admin-message" id="adminMessage" role="status" aria-live="polite">Only approved administrators can access this area.</p>
+        </form>
+        <div class="admin-dashboard" id="adminDashboard" hidden>
+          <div class="admin-topline"><div><span class="section-kicker">SIGNED IN</span><b id="adminIdentity"></b></div><button class="button button-dark" id="adminLogout" type="button">Sign out</button></div>
+          <div class="admin-columns">
+            <form class="admin-form" id="postForm">
+              <h2>Magazine & announcements</h2><input type="hidden" id="postId">
+              <label for="postKind">Content type</label><select id="postKind"><option value="article">Article</option><option value="student_voice">Student voice</option><option value="announcement">Announcement</option></select>
+              <label for="postTitle">Title</label><input id="postTitle" maxlength="140" required>
+              <label for="postExcerpt">Short introduction</label><input id="postExcerpt" maxlength="240">
+              <label for="postBody">Content</label><textarea id="postBody" rows="5" required></textarea>
+              <label for="postLanguage">Language</label><select id="postLanguage"><option value="both">Persian & English</option><option value="en">English</option><option value="fa">Persian</option></select>
+              <label for="postStatus">Visibility</label><select id="postStatus"><option value="draft">Draft</option><option value="published">Publish</option></select>
+              <button class="button button-lime" type="submit">Save content</button><button class="admin-cancel" id="postCancel" type="button" hidden>Cancel edit</button>
+            </form>
+            <form class="admin-form" id="eventForm">
+              <h2>Club events</h2><input type="hidden" id="eventId">
+              <label for="eventTitle">Event title</label><input id="eventTitle" maxlength="140" required>
+              <label for="eventDescription">Description</label><textarea id="eventDescription" rows="4"></textarea>
+              <label for="eventStarts">Date and time</label><input id="eventStarts" type="datetime-local">
+              <label for="eventLocation">Location (optional)</label><input id="eventLocation" maxlength="120">
+              <label for="eventStatus">Visibility</label><select id="eventStatus"><option value="draft">Draft</option><option value="published">Publish</option><option value="cancelled">Cancelled</option></select>
+              <button class="button button-lime" type="submit">Save event</button><button class="admin-cancel" id="eventCancel" type="button" hidden>Cancel edit</button>
+            </form>
+          </div>
+          <div class="admin-records"><h2>Saved content</h2><div id="adminRecords"></div></div>
+        </div>
+      </div>
+      <p class="privacy-note">This area is protected by database access rules. Never share your password or place private API keys in website files.</p>
+    </section>
   </main>
   <script src="./app.js?v=20261129"></script>
+  <script type="module" src="./supabase.js?v=20261129"></script>
 </body>
 </html>
