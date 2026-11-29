@@ -75,8 +75,8 @@
       if(language==="fa"&&fa[key])node.nodeValue=raw.replace(key,fa[key]);
       else node.nodeValue=raw;
     });
-    langToggle.textContent=language==="en"?"فارسی":"English";
-    langToggle.setAttribute("aria-label",language==="en"?"Switch to Persian":"Switch to English");
+    if(langToggle)langToggle.textContent=language==="en"?"فارسی":"English";
+    if(langToggle)langToggle.setAttribute("aria-label",language==="en"?"Switch to Persian":"Switch to English");
     document.title=language==="fa"?"خوارزمی کلاب — فراتر از محدودیت‌ها":"Khwarizmi Club — Learn Beyond Limits";
   }
   function showPage(){
@@ -86,7 +86,7 @@
     if(!pages.some(p=>p.id===id))history.replaceState(null,"","#home");
     if(nav)nav.classList.remove("open");
     if(menuToggle)menuToggle.setAttribute("aria-expanded","false");
-    window.scrollTo({top:0,left:0,behavior:"instant"});
+    window.scrollTo({top:0,left:0,behavior:"auto"});
   }
   window.addEventListener("hashchange",showPage);showPage();
   document.documentElement.classList.add("js");
@@ -99,7 +99,7 @@
     if(option.dataset.answer==="since"){option.classList.add("correct");feedback.textContent=language==="fa"?"آفرین! برای نقطه‌ی شروع در زمان از since استفاده می‌کنیم: since 2022.":"Exactly! Use “since” with a starting point in time: since 2022."}
     else{option.classList.add("wrong");options.find(o=>o.dataset.answer==="since").classList.add("correct");feedback.textContent=language==="fa"?"نه دقیقاً؛ since زمان شروع یک اتفاق را نشان می‌دهد.":"Not quite. “Since” introduces the point when something began."}
   }));
-  document.getElementById("resetQuiz").addEventListener("click",()=>{options.forEach(o=>{o.disabled=false;o.classList.remove("correct","wrong")});feedback.textContent=language==="fa"?"فقط یک پاسخ درست است؛ به دانسته‌هایت اعتماد کن.":"One answer is correct. Trust what you know."});
+  const resetQuiz=document.getElementById("resetQuiz");\n  if(resetQuiz)resetQuiz.addEventListener("click",()=>{options.forEach(o=>{o.disabled=false;o.classList.remove("correct","wrong")});if(feedback)feedback.textContent=language==="fa"?"فقط یک پاسخ درست است؛ به دانسته‌هایت اعتماد کن.":"One answer is correct. Trust what you know."});
   const reveal=document.getElementById("revealMystery"),answer=document.getElementById("mysteryAnswer"),hide=document.getElementById("newMystery");
   if(reveal&&answer&&hide){reveal.addEventListener("click",()=>{answer.hidden=false;reveal.disabled=true;reveal.textContent=language==="fa"?"پرونده حل شد ✓":"CASE SOLVED ✓"});hide.addEventListener("click",()=>{answer.hidden=true;reveal.disabled=false;reveal.textContent=language==="fa"?"نمایش پاسخ ↗":"Reveal the answer ↗"})}
   if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",async()=>{try{const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});await registration.update().catch(()=>{});window.setInterval(()=>registration.update().catch(()=>{}),120000);let refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing)return;refreshing=true;window.location.reload()})}catch(_){}});
