@@ -4,7 +4,7 @@
   const menuToggle=document.getElementById("menuToggle");
   const langToggle=document.getElementById("langToggle");
   const fa={
-    "Magazine":"مجله","English Lab":"آزمایشگاه زبان","Debate":"گفت‌وگو","Events":"رویدادها","Hall of Fame":"تالار افتخار","Mystery English":"معمای انگلیسی",
+    "Home":"صفحه اصلی","About":"درباره انجمن","Magazine":"مجله","English Lab":"آزمایشگاه زبان","Debate":"گفت‌وگو","Events":"رویدادها","Hall of Fame":"تالار افتخار","Mystery English":"معمای انگلیسی","Student Voices":"صدای دانش‌آموزان","Global Corner":"گوشه جهان","Join":"عضویت","Management":"پنل مدیریت","Menu":"منو",
     "Join the club":"عضویت در باشگاه","Explore the lab":"ورود به آزمایشگاه","Discover our stories":"داستان‌های ما",
     "A SCHOOL LANGUAGE COMMUNITY":"یک جامعه زبانی دانش‌آموزی","The world is":"دنیا،","your classroom.":"کلاس درس توست.",
     "Ideas travel. Voices matter. And learning English should feel like opening a door — not memorising a rulebook.":"ایده‌ها سفر می‌کنند، صداها اهمیت دارند و یادگیری انگلیسی باید شبیه باز کردن یک در باشد؛ نه حفظ کردن یک کتاب قانون.",
@@ -80,7 +80,7 @@
     if(menuToggle)menuToggle.setAttribute("aria-label",language==="fa"?"باز کردن منو":"Open menu");
     const ticker=document.querySelector(".ticker");
     if(ticker)ticker.setAttribute("aria-label",language==="fa"?"شعار باشگاه":"Club motto");
-    document.title=language==="fa"?"خوارزمی کلاب — فراتر از محدودیت‌ها":"Khwarizmi Club — Learn Beyond Limits";
+    document.title=language==="fa"?"CK | انجمن زبان کلاس خوارزمی":"CK | Khwarizmi Club";
   }
   function showPage(){
     const id=(location.hash||"#home").slice(1);
@@ -93,7 +93,7 @@
   }
   window.addEventListener("hashchange",showPage);showPage();
   document.documentElement.classList.add("js");
-  if(menuToggle&&nav)menuToggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open))});
+  if(menuToggle&&nav){menuToggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open))});document.addEventListener("click",event=>{if(!nav.contains(event.target)&&!menuToggle.contains(event.target)){nav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",event=>{if(event.key==="Escape"){nav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}})}
   if(langToggle)langToggle.addEventListener("click",()=>{language=language==="en"?"fa":"en";try{localStorage.setItem("kc-language",language)}catch(_){}translate()});
   translate();
   const options=[...document.querySelectorAll(".quiz-option")],feedback=document.getElementById("quizFeedback");
