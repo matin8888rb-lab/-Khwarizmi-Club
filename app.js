@@ -63,11 +63,11 @@
     document.documentElement.lang=language;
     document.documentElement.dir=language==="fa"?"rtl":"ltr";
     document.body.dir=language==="fa"?"rtl":"ltr";
-    document.querySelectorAll("[data-en][data-fa]").forEach(el=>{el.innerHTML=el.dataset[language]});
+    document.querySelectorAll("[data-en][data-fa]:not([data-en-only])").forEach(el=>{el.innerHTML=el.dataset[language]});
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
     const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
     nodes.forEach(node=>{
-      if(node.parentElement?.closest("[data-en][data-fa]"))return;
+      if(node.parentElement?.closest("[data-en][data-fa], [data-en-only]"))return;
       const raw=original.get(node)??node.nodeValue;
       if(!original.has(node))original.set(node,raw);
       const key=raw.trim();
