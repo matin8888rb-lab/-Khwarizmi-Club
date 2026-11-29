@@ -22,6 +22,7 @@ jobs:
         run: |
           node --check app.js
           node --check sw.js
+          node --input-type=module --check < supabase.js
       - name: Validate web app manifest
         run: node -e "JSON.parse(require('node:fs').readFileSync('manifest.webmanifest', 'utf8')); console.log('Manifest JSON is valid')"
       - name: Check internal page links
