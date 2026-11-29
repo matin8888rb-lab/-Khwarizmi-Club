@@ -6,7 +6,7 @@
   const fa={
     "Home":"صفحه اصلی","About":"درباره انجمن","Magazine":"مجله","English Lab":"آزمایشگاه زبان","Debate":"گفت‌وگو","Events":"رویدادها","Hall of Fame":"تالار افتخار","Mystery English":"معمای انگلیسی","Student Voices":"صدای دانش‌آموزان","Global Corner":"گوشه جهان","Join":"عضویت","Management":"پنل مدیریت","Menu":"منو",
     "Join the club":"عضویت در باشگاه","Explore the lab":"ورود به آزمایشگاه","Discover our stories":"داستان‌های ما",
-    "A SCHOOL LANGUAGE COMMUNITY":"یک جامعه زبانی دانش‌آموزی","The world is":"دنیا،","your classroom.":"کلاس درس توست.",
+    "A SCHOOL LANGUAGE COMMUNITY":"یک جامعه زبانی دانش‌آموزی","More than words.":"فراتر از واژه‌ها؛","Beyond the classroom.":"فراتر از کلاس.",
     "Ideas travel. Voices matter. And learning English should feel like opening a door — not memorising a rulebook.":"ایده‌ها سفر می‌کنند، صداها اهمیت دارند و یادگیری انگلیسی باید شبیه باز کردن یک در باشد؛ نه حفظ کردن یک کتاب قانون.",
     "CURIOUS MINDS. BOLDER VOICES.":"ذهن‌های کنجکاو، صداهای جسورتر.","Not just learning English.":"فقط انگلیسی یاد نمی‌گیریم؛","Living it.":"با آن زندگی می‌کنیم.",
     "A club of many":"باشگاهی با جهان‌های","worlds.":"متفاوت.","SCROLL LESS. DISCOVER MORE.":"کمتر اسکرول کن؛ بیشتر کشف کن.",
