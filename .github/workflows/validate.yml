@@ -1,0 +1,40 @@
+name: Validate Khwarizmi Club
+
+on:
+  pull_request:
+  push:
+    branches: ["main", "final-polish-2026"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check sw.js
+      - name: Validate web app manifest
+        run: node -e "JSON.parse(require('node:fs').readFileSync('manifest.webmanifest', 'utf8')); console.log('Manifest JSON is valid')"
+      - name: Check internal page links
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
+          const links = [...html.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
+          const missing = [...new Set(links.filter(id => !ids.has(id)))];
+          if (missing.length) {
+            console.error('Missing page targets:', missing.join(', '));
+            process.exit(1);
+          }
+          console.log('All internal links have matching targets');
+          NODE
