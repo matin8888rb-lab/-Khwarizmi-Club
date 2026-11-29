@@ -1,8 +1,8 @@
 {
-  "name": "Khwarizmi Club",
-  "short_name": "Khwarizmi",
-  "description": "Learn Beyond Limits. Speak Without Borders.",
-  "lang": "en",
+  "name": "CK | انجمن زبان کلاس خوارزمی",
+  "short_name": "CK",
+  "description": "انجمن زبان کلاس خوارزمی",
+  "lang": "fa",
   "start_url": "./#home",
   "scope": "./",
   "display": "standalone",
