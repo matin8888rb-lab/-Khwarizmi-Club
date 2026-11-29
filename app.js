@@ -77,6 +77,9 @@
     });
     if(langToggle)langToggle.textContent=language==="en"?"فارسی":"English";
     if(langToggle)langToggle.setAttribute("aria-label",language==="en"?"Switch to Persian":"Switch to English");
+    if(menuToggle)menuToggle.setAttribute("aria-label",language==="fa"?"باز کردن منو":"Open menu");
+    const ticker=document.querySelector(".ticker");
+    if(ticker)ticker.setAttribute("aria-label",language==="fa"?"شعار باشگاه":"Club motto");
     document.title=language==="fa"?"خوارزمی کلاب — فراتر از محدودیت‌ها":"Khwarizmi Club — Learn Beyond Limits";
   }
   function showPage(){
