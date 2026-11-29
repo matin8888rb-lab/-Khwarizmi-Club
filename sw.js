@@ -1,9 +1,10 @@
-const CACHE = "khwarizmi-club-v5";
+const CACHE = "khwarizmi-club-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./supabase.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/favicon.svg"
