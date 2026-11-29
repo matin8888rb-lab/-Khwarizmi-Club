@@ -36,33 +36,34 @@ function formatDate(value) {
 }
 
 async function loadPublicPosts() {
-  const target = byId("publishedPosts");
-  if (!target) return;
+  const magazine = byId("publishedPosts");
+  const voices = byId("studentVoicesFeed");
+  if (!magazine && !voices) return;
+  const language = document.documentElement.lang === "fa" ? "fa" : "en";
   const { data, error } = await supabase
     .from("club_posts")
     .select("id,kind,title,excerpt,body,language,published_at,featured")
     .eq("status", "published")
+    .or("language.eq.both,language.eq." + language)
     .order("published_at", { ascending: false, nullsFirst: false });
   if (error) {
     console.warn("Could not load club posts:", error.message);
     return;
   }
-  target.replaceChildren();
+  if (magazine) magazine.replaceChildren();
+  if (voices) voices.replaceChildren();
   for (const post of data || []) {
     const card = element("article", "published-card");
     const meta = element("span", "published-meta",
       post.kind === "announcement" ? "CLUB ANNOUNCEMENT" :
       post.kind === "student_voice" ? "STUDENT VOICE" : "FROM THE MAGAZINE");
-    const title = element("h2", "", post.title);
-    const excerpt = element("p", "published-excerpt", post.excerpt || "");
-    const body = element("p", "published-body", post.body || "");
-    card.append(meta, title);
-    if (post.excerpt) card.append(excerpt);
-    if (post.body) card.append(body);
-    target.append(card);
+    card.append(meta, element("h2", "", post.title));
+    if (post.excerpt) card.append(element("p", "published-excerpt", post.excerpt));
+    if (post.body) card.append(element("p", "published-body", post.body));
+    const target = post.kind === "student_voice" ? voices : magazine;
+    if (target) target.append(card);
   }
 }
-
 async function loadPublicEvents() {
   const target = byId("publicEvents");
   if (!target) return;
@@ -291,5 +292,8 @@ supabase.auth.onAuthStateChange((_event, session) => {
   }
 });
 
+byId("langToggle")?.addEventListener("click", () => {
+  window.setTimeout(loadPublicPosts, 0);
+});
 loadPublicPosts();
 loadPublicEvents();
