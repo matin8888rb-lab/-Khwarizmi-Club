@@ -252,3 +252,33 @@ body[dir=rtl] .desktop-nav{direction:rtl;right:auto;left:clamp(12px,4vw,64px)}
 @media(max-width:620px){.site-header{height:68px;padding:0 12px}.menu-toggle{padding:9px 11px;font-size:10px}.desktop-nav{top:calc(100% + 5px);right:10px;left:10px;width:auto;grid-template-columns:repeat(2,minmax(0,1fr));max-height:70vh}.site-footer{align-items:flex-start}.footer-credit{font-size:11px}.footer-credit strong{font-size:13px}}
 @media(max-width:370px){.brand-name{font-size:8px;letter-spacing:1px}.header-actions{gap:5px}.join-link{padding:9px 8px}.lang-toggle{padding:8px 9px}.menu-toggle span{display:none}.desktop-nav{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.art-disc,.art-ring,.pulse{animation:none!important}}
+
+
+/* Language-first hero artwork: words, dialogue and pronunciation */
+.language-art{isolation:isolate;overflow:hidden;background:radial-gradient(circle at 52% 48%,rgba(210,244,119,.34),transparent 33%),linear-gradient(145deg,rgba(49,93,245,.045),rgba(247,245,239,0) 62%)}
+.language-orbit{position:absolute;width:min(82%,420px);aspect-ratio:1;border:1px dashed rgba(49,93,245,.28);border-radius:50%;transform:rotate(-18deg);animation:language-orbit 32s linear infinite}
+.language-orbit:before,.language-orbit:after{content:"";position:absolute;border-radius:50%;background:var(--electric);width:10px;height:10px;top:13%;left:17%;box-shadow:0 0 0 7px rgba(49,93,245,.09)}
+.language-orbit:after{width:7px;height:7px;top:auto;left:auto;right:11%;bottom:21%;background:#a3bd42;box-shadow:0 0 0 7px rgba(163,189,66,.12)}
+.speech-card{position:relative;z-index:2;width:min(76%,360px);min-height:255px;padding:30px 32px;background:#fffdf8;border:1px solid rgba(16,24,43,.1);border-radius:5px 26px 5px 26px;box-shadow:0 24px 65px rgba(16,24,43,.13);transform:rotate(-3deg);animation:language-float 6s ease-in-out infinite}
+.speech-kicker{display:block;font:9px var(--mono);letter-spacing:1.2px;color:#7b8494}
+.speech-quote{display:block;font:700 68px/.8 Georgia,serif;color:var(--electric);margin:20px 0 8px}
+.speech-card strong{display:block;font:600 clamp(25px,3vw,35px)/1.12 var(--serif);color:var(--navy)}
+.speech-card strong em{color:var(--electric);font-style:italic}
+.speech-translation{display:block;margin-top:18px;font-size:13px;color:#657084}
+.speech-tail{position:absolute;left:36px;bottom:-13px;width:25px;height:25px;background:#fffdf8;border-right:1px solid rgba(16,24,43,.1);border-bottom:1px solid rgba(16,24,43,.1);transform:rotate(45deg)}
+.word-token{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:11px 15px;background:var(--navy);color:#fff;font:10px var(--mono);letter-spacing:1.4px;border-radius:4px;box-shadow:0 10px 28px rgba(16,24,43,.13);animation:token-float 5s ease-in-out infinite}
+.word-token i{font-style:normal;color:var(--lime);font-size:9px}
+.token-hello{top:12%;right:8%;transform:rotate(5deg)}
+.token-idea{right:4%;bottom:22%;background:var(--electric);animation-delay:-1.4s;transform:rotate(-5deg)}
+.token-salam{left:5%;top:27%;font:700 17px var(--sans);letter-spacing:0;background:#dce8d0;color:var(--navy);animation-delay:-2.3s}
+.token-speak{left:8%;bottom:14%;background:#fff;color:var(--navy);border:1px solid rgba(16,24,43,.12);animation-delay:-.8s}
+.sound-bars{position:absolute;right:15%;bottom:10%;height:34px;display:flex;align-items:center;gap:4px;transform:rotate(-7deg)}
+.sound-bars i{display:block;width:3px;height:12px;border-radius:5px;background:#8ba34b;animation:sound-speak 1s ease-in-out infinite alternate}
+.sound-bars i:nth-child(2n){animation-delay:-.35s}.sound-bars i:nth-child(3n){animation-delay:-.65s}
+.language-art-caption{position:absolute;right:50%;bottom:2%;transform:translateX(50%);font:9px var(--mono);letter-spacing:2px;color:#778094;white-space:nowrap}
+@keyframes language-orbit{to{transform:rotate(342deg)}}
+@keyframes language-float{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -9px;rotate:-1deg}}
+@keyframes token-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes sound-speak{from{height:7px;opacity:.55}to{height:29px;opacity:1}}
+@media(max-width:620px){.language-art{min-height:290px}.speech-card{width:74%;min-height:205px;padding:22px 20px}.speech-quote{font-size:52px;margin:14px 0 6px}.speech-card strong{font-size:25px}.speech-translation{font-size:11px;margin-top:13px}.word-token{padding:9px 11px;font-size:8px}.token-salam{font-size:14px}.language-art-caption{font-size:7px;letter-spacing:1px}.sound-bars{right:10%;bottom:8%}}
+@media(prefers-reduced-motion:reduce){.language-orbit,.speech-card,.word-token,.sound-bars i{animation:none!important}}
