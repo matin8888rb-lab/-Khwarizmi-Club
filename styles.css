@@ -178,3 +178,48 @@ body[dir=rtl] .desktop-nav{direction:rtl}
  .quick-discover a{padding:13px 10px;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Shared content feeds and private club management */
+.footer-admin-link{color:var(--lime,#d7f36b);font-size:11px;text-decoration:none;letter-spacing:.08em;text-transform:uppercase}
+.content-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.published-card,.published-event{background:var(--paper,#f2f0e8);color:var(--ink,#10182b);padding:clamp(22px,3vw,34px);border:1px solid rgba(16,24,43,.12);min-width:0}
+.published-meta,.event-location{display:block;font:500 10px/1.5 "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#607044}
+.published-card h2,.published-event h2{font-family:"Playfair Display",serif;font-size:clamp(23px,3vw,34px);line-height:1.1;margin:18px 0 12px}
+.published-excerpt{font-weight:700;font-size:15px;line-height:1.7}
+.published-body,.published-event p{font-size:14px;line-height:1.9;white-space:pre-wrap}
+.published-event .event-symbol{margin:20px 0;font-size:30px;color:#7b8e39}
+.admin-page .subpage-head{max-width:900px}
+.admin-shell{max-width:1100px;margin:0 auto;background:#f2f0e8;color:#10182b;padding:clamp(20px,4vw,42px);border:1px solid rgba(16,24,43,.14)}
+.admin-login{max-width:460px;margin:0 auto;display:grid;gap:12px}
+.admin-login h2,.admin-form h2,.admin-records h2{font-family:"Playfair Display",serif;font-size:27px;margin:0 0 12px}
+.admin-login label,.admin-form label{font-size:12px;font-weight:700;letter-spacing:.04em;margin-top:5px}
+.admin-login input,.admin-form input,.admin-form select,.admin-form textarea{width:100%;min-width:0;border:1px solid rgba(16,24,43,.25);border-radius:0;background:#fff;color:#10182b;padding:12px 13px;font:inherit;font-size:14px;outline-offset:3px}
+.admin-form textarea{resize:vertical;line-height:1.7}
+.admin-login .button,.admin-form .button{margin-top:10px;cursor:pointer;justify-content:center}
+.admin-message{min-height:24px;font-size:12px;line-height:1.6;color:#53613a}
+.admin-message.is-error{color:#a23a32}
+.admin-dashboard[hidden],.admin-login[hidden]{display:none}
+.admin-topline{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:22px;border-bottom:1px solid rgba(16,24,43,.18);margin-bottom:25px}
+.admin-topline>div{display:grid;gap:7px}
+.admin-topline b{font-size:14px;overflow-wrap:anywhere}
+.admin-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.admin-form{display:grid;align-content:start;gap:10px;padding:22px;border:1px solid rgba(16,24,43,.15);background:#faf9f4}
+.admin-form h2{font-size:22px}
+.admin-cancel{border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;padding:8px;justify-self:start;cursor:pointer;color:#10182b}
+.admin-records{margin-top:34px}
+.records-heading{font:500 11px/1.5 "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin:22px 0 10px}
+.admin-record{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid rgba(16,24,43,.15)}
+.admin-record-details{display:grid;gap:5px;min-width:0}
+.admin-record-details b{overflow-wrap:anywhere;font-size:14px}
+.admin-record-details span{font-size:11px;color:#68705b}
+.admin-record-actions{display:flex;gap:8px;flex-shrink:0}
+.admin-action{border:1px solid rgba(16,24,43,.25);background:transparent;padding:7px 10px;font:inherit;font-size:11px;cursor:pointer;color:#10182b}
+.admin-action.is-danger{color:#a23a32;border-color:rgba(162,58,50,.35)}
+@media(max-width:700px){
+ .content-feed,.admin-columns{grid-template-columns:1fr}
+ .admin-shell{padding:18px}
+ .admin-topline{align-items:flex-start}
+ .admin-record{align-items:flex-start;flex-direction:column}
+ .admin-record-actions{width:100%}
+}
