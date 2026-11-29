@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://matin8888rb.github.io/-Khwarizmi-Club/sitemap.xml
