@@ -331,3 +331,11 @@ html[dir="rtl"] .kc-quiz-progress span{transform-origin:right center}
  .button:active::after,.join-link:active::after,.quiz-option:active::after{animation:none}
  .kc-quiz-progress span{transition:none}
 }
+
+/* Subtle ambient gradient carried through every interior page */
+.page:not(#home) .subpage-head{
+  background-image:radial-gradient(ellipse at 82% 18%,rgba(40,92,235,.055),transparent 52%),radial-gradient(ellipse at 15% 80%,rgba(200,243,106,.07),transparent 45%);
+  background-size:160% 160%;
+  animation:kcSoftGradient 26s ease-in-out infinite;
+}
+@media(prefers-reduced-motion:reduce){.page:not(#home) .subpage-head{animation:none;background-position:50% 50%}}
