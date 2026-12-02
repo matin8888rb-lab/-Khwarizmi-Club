@@ -82,10 +82,33 @@
     if(ticker)ticker.setAttribute("aria-label",language==="fa"?"شعار باشگاه":"Club motto");
     document.title=language==="fa"?"CK | انجمن زبان کلاس خوارزمی":"CK | Khwarizmi Club";
   }
+  const motionSelector=".hero-copy,.hero-art,.intro-grid,.section-heading,.feature,.quick-discover,.quote-band,.subpage-head,.editorial-feature,.empty-note,.lab-panel,.lab-note,.debate-card,.event-empty,.join-layout,.about-copy,.hall-intro,.honour-card,.mystery-card,.word-corner,.voices-layout,.site-footer";
+  let motionObserver=null;
+  function animatePage(page){
+    document.documentElement.classList.add("kc-motion");
+    const items=[...page.querySelectorAll(motionSelector)];
+    items.forEach((item,index)=>{
+      item.classList.add("kc-reveal");
+      item.style.setProperty("--kc-delay",Math.min(index%5,4)*65+"ms");
+      if(motionObserver)motionObserver.observe(item);
+      else item.classList.add("kc-visible");
+    });
+  }
+  if("IntersectionObserver"in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    motionObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add("kc-visible");
+          motionObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  }
   function showPage(){
     const id=(location.hash||"#home").slice(1);
     const page=pages.find(p=>p.id===id)||pages[0];
     pages.forEach(p=>p.classList.toggle("active",p===page));
+    animatePage(page);
     if(!pages.some(p=>p.id===id))history.replaceState(null,"","#home");
     if(nav)nav.classList.remove("open");
     if(menuToggle)menuToggle.setAttribute("aria-expanded","false");
