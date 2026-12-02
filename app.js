@@ -206,5 +206,28 @@
     });
     updateProgress();
   }
+  const audioModal=document.getElementById("grade9AudioModal");
+  const audioOpen=document.getElementById("grade9AudioOpen");
+  const audioTitle=document.getElementById("grade9AudioModalTitle");
+  const audioText=document.getElementById("grade9AudioModalText");
+  const audioClose=document.getElementById("grade9AudioClose");
+  function closeAudioModal(){if(audioModal)audioModal.hidden=true}
+  document.querySelectorAll(".grade9-audio-card").forEach(card=>{
+    card.addEventListener("click",event=>{
+      event.preventDefault();
+      if(!audioModal||!audioOpen)return;
+      audioOpen.href=card.href;
+      const lesson=card.querySelector("h3")?.textContent||"Prospect 3";
+      if(audioTitle)audioTitle.textContent="کتاب گویای "+lesson;
+      if(audioText)audioText.textContent="برای اینکه از سایت خارج نشوی، منبع رسمی فقط پس از انتخاب دکمهٔ زیر در زبانهٔ جدید باز می‌شود.";
+      audioModal.hidden=false;
+      if(audioClose)audioClose.focus();
+    });
+  });
+  if(audioClose)audioClose.addEventListener("click",closeAudioModal);
+  if(audioModal){
+    audioModal.addEventListener("click",event=>{if(event.target===audioModal)closeAudioModal()});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape")closeAudioModal()});
+  }
   if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",async()=>{try{const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});await registration.update().catch(()=>{});window.setInterval(()=>registration.update().catch(()=>{}),120000);let refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing)return;refreshing=true;window.location.reload()})}catch(_){}});
 })();
