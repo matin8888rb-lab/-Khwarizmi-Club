@@ -339,3 +339,56 @@ html[dir="rtl"] .kc-quiz-progress span{transform-origin:right center}
   animation:kcSoftGradient 26s ease-in-out infinite;
 }
 @media(prefers-reduced-motion:reduce){.page:not(#home) .subpage-head{animation:none;background-position:50% 50%}}
+
+
+/* Khwarizmi Club — approved brand palette */
+:root{
+  --paper:#FFFFFF;
+  --ivory:#FFFFFF;
+  --navy:#1F3A5F;
+  --blue:#1F3A5F;
+  --lime:#F5F7FA;
+  --mist:#F5F7FA;
+  --ink:#1F2937;
+  --muted:#667085;
+  --line:rgba(31,58,95,.14);
+}
+body{background:#FFFFFF;color:#1F2937}
+.site-header{background:rgba(255,255,255,.96);border-bottom-color:rgba(31,58,95,.14)}
+.brand,.brand-mark,.brand-name,.desktop-nav a,.text-link,.lang-toggle,.menu-toggle{color:#1F3A5F}
+.brand-mark{border-color:#1F3A5F}
+.brand-mark span,.brand-name b{color:#1F3A5F}
+.desktop-nav a:hover,.text-link:hover,.underlined-link:hover{color:#F59E0B}
+.join-link,.button-dark,.button-lime{
+  background:#F59E0B;color:#1F2937;
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.join-link span:last-child,.button span:last-child{color:#1F2937}
+.join-link:hover,.button-dark:hover,.button-lime:hover{background:#D97706;color:#1F2937}
+.ticker{background:#1F3A5F;color:#FFFFFF}
+.section-kicker,.tag,.empty-note>span,.mag-big,.lab-type span,.honour-symbol{color:#1F3A5F}
+.hero h1 em,.intro-grid h2 em,.section-heading h2 em,.subpage-head h1 em{color:#1F3A5F}
+.art-sun,.editorial-art{background:#1F3A5F}
+.art-disc,.lab-orb{background:#F5F7FA}
+.feature-magazine,.feature-lab,.feature-debate,.editorial-feature,
+.debate-card,.honour-card,.honour-card:nth-child(2),.honour-card:nth-child(3),
+.global-card,.mystery-card .case-panel{background:#F5F7FA}
+.feature,.honour-card,.empty-note,.lab-note,.debate-card{border-color:rgba(31,58,95,.12)}
+.lab-panel,.mystery-card{background:#1F3A5F;color:#FFFFFF}
+.lab-panel .live-dot{background:#F59E0B;box-shadow:none}
+.quiz-option:hover{border-color:#F59E0B;color:#F59E0B}
+.quiz-option.correct{background:#1F3A5F;color:#FFFFFF;border-color:#1F3A5F}
+.reset-quiz{color:#F59E0B}
+.kc-quiz-progress{background:rgba(31,58,95,.12)}
+.kc-quiz-progress span{background:#F59E0B}
+a{ text-decoration-color:rgba(31,58,95,.35) }
+a:focus-visible,button:focus-visible{outline:2px solid #F59E0B;outline-offset:4px}
+.page:not(#home) .subpage-head{
+  background-image:radial-gradient(ellipse at 82% 18%,rgba(31,58,95,.055),transparent 52%),radial-gradient(ellipse at 15% 80%,rgba(245,247,250,.8),transparent 45%);
+}
+.hero-art.language-art{
+  background:radial-gradient(circle at 52% 48%,rgba(31,58,95,.09),transparent 33%),linear-gradient(145deg,rgba(31,58,95,.045),rgba(255,255,255,0) 62%);
+}
+@media(prefers-reduced-motion:reduce){
+  .join-link,.button-dark,.button-lime{transition:none}
+}
