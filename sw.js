@@ -1,4 +1,4 @@
-const CACHE = "khwarizmi-club-v6";
+const CACHE = "khwarizmi-club-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
