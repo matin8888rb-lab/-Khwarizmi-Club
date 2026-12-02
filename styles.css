@@ -302,3 +302,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
   .hero-art .art-sun,.hero-art .art-disc,.hero-art .art-ring,.hero-art .language-orbit{animation:none!important}
   .feature,.honour-card,.button,.quiz-option,.join-link{transition:none!important}
 }
+
+
+/* Approved motion gallery — lightweight implementation */
+@keyframes kcTitleLine{0%{transform:scaleX(0);opacity:.35}100%{transform:scaleX(1);opacity:1}}
+@keyframes kcSheen{0%{transform:translateX(-140%);opacity:0}25%{opacity:.55}100%{transform:translateX(140%);opacity:0}}
+@keyframes kcRippleTap{0%{transform:scale(.15);opacity:.32}100%{transform:scale(2.4);opacity:0}}
+@keyframes kcSoftGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes kcProgressFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.kc-line-title{position:relative}
+.kc-line-title::after{content:"";display:block;width:44px;height:2px;margin-top:13px;border-radius:2px;background:var(--blue);transform:scaleX(0);transform-origin:left center;animation:kcTitleLine .85s .12s cubic-bezier(.2,.7,.2,1) forwards}
+html[dir="rtl"] .kc-line-title::after{transform-origin:right center}
+.hero-art.language-art{background-size:180% 180%;animation:kcSoftGradient 24s ease-in-out infinite}
+.hero-art .language-orbit{animation:kcOrbit 100s linear infinite}
+.feature{isolation:isolate}
+.feature::after{content:"";position:absolute;z-index:1;inset:-30% auto -30% -70%;width:38%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);transform:translateX(-140%);opacity:0}
+.feature:hover::after{animation:kcSheen 1.05s ease-out}
+.button,.join-link,.quiz-option{position:relative;overflow:hidden}
+.button:active::after,.join-link:active::after,.quiz-option:active::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;border:1px solid currentColor;border-radius:50%;pointer-events:none;animation:kcRippleTap .55s ease-out forwards}
+.kc-quiz-progress{height:5px;margin:17px 0 12px;border-radius:9px;background:rgba(40,92,235,.12);overflow:hidden}
+.kc-quiz-progress span{display:block;width:100%;height:100%;background:var(--blue);border-radius:inherit;transform:scaleX(0);transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+html[dir="rtl"] .kc-quiz-progress span{transform-origin:right center}
+.kc-quiz-progress.is-complete span{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){
+ .kc-line-title::after{animation:none;transform:scaleX(1)}
+ .hero-art.language-art{animation:none;background-position:50% 50%}
+ .feature:hover::after{animation:none}
+ .button:active::after,.join-link:active::after,.quiz-option:active::after{animation:none}
+ .kc-quiz-progress span{transition:none}
+}
