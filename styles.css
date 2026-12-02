@@ -282,3 +282,23 @@ body[dir=rtl] .desktop-nav{direction:rtl;right:auto;left:clamp(12px,4vw,64px)}
 @keyframes sound-speak{from{height:7px;opacity:.55}to{height:29px;opacity:1}}
 @media(max-width:620px){.language-art{min-height:290px}.speech-card{width:74%;min-height:205px;padding:22px 20px}.speech-quote{font-size:52px;margin:14px 0 6px}.speech-card strong{font-size:25px}.speech-translation{font-size:11px;margin-top:13px}.word-token{padding:9px 11px;font-size:8px}.token-salam{font-size:14px}.language-art-caption{font-size:7px;letter-spacing:1px}.sound-bars{right:10%;bottom:8%}}
 @media(prefers-reduced-motion:reduce){.language-orbit,.speech-card,.word-token,.sound-bars i{animation:none!important}}
+
+
+/* Khwarizmi Club — subtle motion system (all pages) */
+@keyframes kcDrift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+@keyframes kcOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.kc-reveal{opacity:0;transform:translate3d(0,14px,0);transition:opacity .62s cubic-bezier(.2,.7,.2,1),transform .62s cubic-bezier(.2,.7,.2,1);transition-delay:var(--kc-delay,0ms);will-change:opacity,transform}
+.kc-reveal.kc-visible{opacity:1;transform:translate3d(0,0,0);will-change:auto}
+.hero-art .art-sun,.hero-art .language-orbit{animation:kcDrift 9s ease-in-out infinite}
+.hero-art .art-disc{animation:kcDrift 11s ease-in-out -3s infinite}
+.hero-art .art-ring{animation:kcOrbit 100s linear infinite;transform-origin:center}
+.feature,.honour-card,.quick-discover a,.empty-note,.quiz-option,.button,.circle-arrow,.join-link,.text-link{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+.feature,.honour-card{transition:transform .28s ease,box-shadow .28s ease}
+.feature:hover,.honour-card:hover{transform:translateY(-4px)}
+.quiz-option:active,.button:active,.join-link:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+  .kc-reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .hero-art .art-sun,.hero-art .art-disc,.hero-art .art-ring,.hero-art .language-orbit{animation:none!important}
+  .feature,.honour-card,.button,.quiz-option,.join-link{transition:none!important}
+}
