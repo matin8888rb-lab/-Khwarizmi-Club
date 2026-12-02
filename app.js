@@ -107,15 +107,31 @@
   }
   function showPage(){
     const id=(location.hash||"#home").slice(1);
-    const page=pages.find(p=>p.id===id)||pages[0];
+    const target=document.getElementById(id);
+    const page=pages.find(p=>p.id===id)||(target?target.closest(".page"):null)||pages[0];
     pages.forEach(p=>p.classList.toggle("active",p===page));
     animatePage(page);
-    if(!pages.some(p=>p.id===id))history.replaceState(null,"","#home");
+    if(!pages.some(p=>p.id===id)&&!target)history.replaceState(null,"","#home");
     if(nav)nav.classList.remove("open");
     if(menuToggle)menuToggle.setAttribute("aria-expanded","false");
-    window.scrollTo({top:0,left:0,behavior:"auto"});
+    requestAnimationFrame(()=>{
+      if(target&&target!==page)target.scrollIntoView({block:"start",behavior:"auto"});
+      else window.scrollTo({top:0,left:0,behavior:"auto"});
+    });
   }
-  window.addEventListener("hashchange",showPage);showPage();
+  window.addEventListener("hashchange",showPage);
+  document.addEventListener("click",event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(!link)return;
+    const id=link.getAttribute("href").slice(1);
+    const target=document.getElementById(id);
+    if(!target)return;
+    event.preventDefault();
+    if(location.hash!=="#"+id)history.pushState(null,"","#"+id);
+    showPage();
+  });
+  window.addEventListener("popstate",showPage);
+  showPage();
   document.documentElement.classList.add("js");
   if(menuToggle&&nav){menuToggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open))});document.addEventListener("click",event=>{if(!nav.contains(event.target)&&!menuToggle.contains(event.target)){nav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",event=>{if(event.key==="Escape"){nav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}})}
   if(langToggle)langToggle.addEventListener("click",()=>{language=language==="en"?"fa":"en";try{localStorage.setItem("kc-language",language)}catch(_){}translate()});
