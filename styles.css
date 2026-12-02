@@ -392,3 +392,131 @@ a:focus-visible,button:focus-visible{outline:2px solid #F59E0B;outline-offset:4p
 @media(prefers-reduced-motion:reduce){
   .join-link,.button-dark,.button-lime{transition:none}
 }
+
+
+/* Homepage visual refresh — inspired by the supplied Talkify layout */
+@media(min-width:851px){
+  body:has(#home.active){background:#F5F7FA}
+  body:has(#home.active) .site-header{
+    width:min(1400px,92vw);height:88px;margin:22px auto 0;padding:0 3.2%;
+    border:12px solid #1F3A5F;border-bottom:0;background:#fff;
+    display:grid;grid-template-columns:1fr auto 1fr;gap:22px;
+  }
+  body:has(#home.active) .desktop-nav{
+    display:flex;position:static;width:auto;max-height:none;overflow:visible;
+    padding:7px;background:#1F3A5F;border:0;border-radius:10px;
+    box-shadow:none;gap:3px;direction:rtl;
+  }
+  body:has(#home.active) .desktop-nav a{
+    display:block;min-height:0;padding:11px 13px;border-radius:7px;
+    color:#fff;font-size:10px;white-space:nowrap;background:transparent;
+  }
+  body:has(#home.active) .desktop-nav a:nth-child(n+6){display:none}
+  body:has(#home.active) .desktop-nav a:first-child{background:#F5F7FA;color:#1F3A5F}
+  body:has(#home.active) .desktop-nav a:hover{background:#F5F7FA;color:#1F3A5F}
+  body:has(#home.active) .menu-toggle{display:none}
+  body:has(#home.active) .header-actions{justify-self:end}
+}
+body:has(#home.active) #app{width:min(1400px,92vw);margin:0 auto 24px}
+body:has(#home.active) #home{
+  border:12px solid #1F3A5F;border-top:0;background:#fff;
+}
+body:has(#home.active) .hero{
+  min-height:430px;padding:58px 8vw 38px;display:flex;
+  align-items:center;justify-content:center;text-align:center;background:#fff;
+}
+body:has(#home.active) .hero-copy{max-width:100%;width:100%;display:flex;flex-direction:column;align-items:center}
+body:has(#home.active) .hero .eyebrow{justify-content:center;color:#667085}
+body:has(#home.active) .hero h1{
+  max-width:1050px;margin:23px auto 18px;
+  font:800 clamp(38px,5.2vw,76px)/1.08 var(--sans);
+  letter-spacing:-2.2px;text-transform:uppercase;color:#1F2937;
+}
+body:has(#home.active) .hero h1 em{font-style:normal;color:#1F3A5F}
+body:has(#home.active) .hero-description{max-width:660px;margin:0 auto;color:#667085;font-size:14px}
+body:has(#home.active) .hero-buttons{justify-content:center;margin-top:25px;gap:14px}
+body:has(#home.active) .hero-foot{justify-content:center;margin-top:30px}
+body:has(#home.active) .hero-art,
+body:has(#home.active) .hero-side-note,
+body:has(#home.active) .ticker,
+body:has(#home.active) .intro-section{display:none}
+body:has(#home.active) .feature-section{
+  padding:34px 4.5% 42px;background:#1F3A5F;color:#fff;
+}
+body:has(#home.active) .feature-section .section-kicker,
+body:has(#home.active) .feature-section .heading-note{color:#D8E2EF}
+body:has(#home.active) .section-heading{margin-bottom:22px}
+body:has(#home.active) .section-heading h2{color:#fff;font-size:clamp(30px,3.8vw,48px)}
+body:has(#home.active) .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body:has(#home.active) .feature{
+  min-height:260px;padding:18px;border-radius:13px;
+  background:#F5F7FA;color:#1F2937;border:1px solid rgba(255,255,255,.25);
+}
+body:has(#home.active) .feature-magazine{background:#fff}
+body:has(#home.active) .feature-lab{background:#F5F7FA}
+body:has(#home.active) .feature-debate{background:#E8EEF5}
+body:has(#home.active) .feature-graphic,
+body:has(#home.active) .lab-graphic,
+body:has(#home.active) .debate-graphic{height:125px}
+body:has(#home.active) .mag-big{font-size:105px;color:#1F3A5F}
+body:has(#home.active) .lab-orb{width:100px;height:100px;background:#fff}
+body:has(#home.active) .lab-type{font-size:17px}
+body:has(#home.active) .feature-bottom h3{font-size:21px;color:#1F3A5F}
+body:has(#home.active) .feature-bottom p{color:#667085}
+body:has(#home.active) .circle-arrow{border-color:#1F3A5F;color:#1F3A5F}
+body:has(#home.active) .quick-discover{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+body:has(#home.active) .quick-discover a{
+  flex:1 1 150px;padding:12px 14px;border:1px solid rgba(255,255,255,.3);
+  border-radius:8px;color:#fff;background:rgba(255,255,255,.07);
+}
+body:has(#home.active) .quote-band{padding:42px 12%;background:#F5F7FA;color:#1F2937}
+body:has(#home.active) .quote-band .section-kicker{color:#1F3A5F}
+body:has(#home.active) .quote-band blockquote{font-size:clamp(23px,3vw,34px)}
+body:has(#home.active) .quote-credit{color:#667085}
+body:has(#home.active) .site-footer{background:#fff;padding:24px 4%}
+@media(max-width:850px){
+  body:has(#home.active) #app{width:100%;margin:0}
+  body:has(#home.active) #home{border:0;border-top:10px solid #1F3A5F}
+  body:has(#home.active) .site-header{margin:0;width:100%;border:0;border-bottom:1px solid rgba(31,58,95,.14)}
+  body:has(#home.active) .hero{min-height:0;padding:48px 6vw 32px;text-align:center}
+  body:has(#home.active) .hero-copy{align-items:center}
+  body:has(#home.active) .hero h1{font-size:clamp(34px,7vw,58px);letter-spacing:-1.3px;line-height:1.13;margin:20px auto 15px}
+  body:has(#home.active) .hero-description{font-size:13px}
+  body:has(#home.active) .hero-foot{margin-top:24px}
+  body:has(#home.active) .feature-section{padding:28px 5vw 34px}
+  body:has(#home.active) .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  body:has(#home.active) .feature{min-height:230px;padding:13px}
+  body:has(#home.active) .feature-bottom h3{font-size:17px}
+  body:has(#home.active) .feature-bottom p{font-size:10px;line-height:1.5}
+  body:has(#home.active) .feature-graphic,body:has(#home.active) .lab-graphic,body:has(#home.active) .debate-graphic{height:105px}
+  body:has(#home.active) .mag-big{font-size:80px}
+  body:has(#home.active) .lab-orb{width:76px;height:76px}
+  body:has(#home.active) .lab-type{font-size:14px}
+  body:has(#home.active) .quick-discover{display:none}
+}
+@media(max-width:620px){
+  body:has(#home.active) .site-header{height:70px;padding:0 14px}
+  body:has(#home.active) .join-link{display:none}
+  body:has(#home.active) .header-actions{gap:9px}
+  body:has(#home.active) .desktop-nav{background:#1F3A5F;border:1px solid rgba(255,255,255,.12)}
+  body:has(#home.active) .desktop-nav a{background:rgba(255,255,255,.08);color:#fff}
+  body:has(#home.active) .hero{padding:38px 6vw 27px}
+  body:has(#home.active) .hero h1{font-size:clamp(31px,8.2vw,48px);letter-spacing:-1px}
+  body:has(#home.active) .hero-buttons{gap:10px}
+  body:has(#home.active) .hero-buttons .button{padding:13px 15px}
+  body:has(#home.active) .feature-section{padding:25px 4vw 28px}
+  body:has(#home.active) .section-heading{display:block}
+  body:has(#home.active) .section-heading h2{font-size:30px}
+  body:has(#home.active) .heading-note{display:block;margin-top:8px}
+  body:has(#home.active) .feature-grid{grid-template-columns:1fr;gap:10px}
+  body:has(#home.active) .feature{min-height:170px;display:grid;grid-template-columns:90px 1fr;grid-template-rows:auto 1fr;column-gap:13px;align-items:center;padding:13px}
+  body:has(#home.active) .feature-no{grid-column:1/-1}
+  body:has(#home.active) .feature-graphic,body:has(#home.active) .lab-graphic,body:has(#home.active) .debate-graphic{grid-column:1;grid-row:2;height:100px}
+  body:has(#home.active) .feature-bottom{grid-column:2;grid-row:2;align-self:center}
+  body:has(#home.active) .mag-big{font-size:70px;letter-spacing:-8px}
+  body:has(#home.active) .lab-orb{width:72px;height:72px}
+  body:has(#home.active) .lab-type{font-size:12px}
+  body:has(#home.active) .debate-graphic{font-size:15px}
+  body:has(#home.active) .quote-band{padding:35px 7vw}
+  body:has(#home.active) .site-footer{padding:22px 5vw;flex-wrap:wrap}
+}
