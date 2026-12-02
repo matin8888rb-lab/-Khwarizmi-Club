@@ -150,5 +150,45 @@
   if(resetQuiz)resetQuiz.addEventListener("click",()=>{setQuizProgress(false);options.forEach(o=>{o.disabled=false;o.classList.remove("correct","wrong")});if(feedback)feedback.textContent=language==="fa"?"فقط یک پاسخ درست است؛ به دانسته‌هایت اعتماد کن.":"One answer is correct. Trust what you know."});
   const reveal=document.getElementById("revealMystery"),answer=document.getElementById("mysteryAnswer"),hide=document.getElementById("newMystery");
   if(reveal&&answer&&hide){reveal.addEventListener("click",()=>{answer.hidden=false;reveal.disabled=true;reveal.textContent=language==="fa"?"پرونده حل شد ✓":"CASE SOLVED ✓"});hide.addEventListener("click",()=>{answer.hidden=true;reveal.disabled=false;reveal.textContent=language==="fa"?"نمایش پاسخ ↗":"Reveal the answer ↗"})}
+  const grade9Quiz=document.getElementById("grade9Quiz");
+  if(grade9Quiz){
+    const questions=[...grade9Quiz.querySelectorAll(".grade9-question")];
+    const progress=document.getElementById("grade9QuizProgress");
+    const result=document.getElementById("grade9QuizResult");
+    const reset=document.getElementById("grade9QuizReset");
+    let score=0,answered=0;
+    const updateProgress=()=>{if(progress)progress.textContent=language==="fa"?answered+" از ۶ پاسخ داده شده":answered+" of 6 answered"};
+    questions.forEach(question=>{
+      const correct=question.dataset.correct;
+      question.querySelectorAll(".grade9-choice").forEach(button=>button.addEventListener("click",()=>{
+        if(question.classList.contains("is-answered"))return;
+        question.classList.add("is-answered");
+        answered++;
+        const isCorrect=button.dataset.value===correct;
+        if(isCorrect){score++;button.classList.add("is-right")}
+        else{
+          button.classList.add("is-wrong");
+          const right=question.querySelector('[data-value="'+correct+'"]');
+          if(right)right.classList.add("is-right");
+        }
+        question.querySelectorAll(".grade9-choice").forEach(choice=>choice.disabled=true);
+        updateProgress();
+        if(answered===questions.length&&result){
+          result.hidden=false;
+          result.textContent=language==="fa"?"نتیجه: "+score+" از ۶ پاسخ درست. "+(score===6?"عالی بود!":"پاسخ‌های سبز را مرور کن و دوباره تلاش کن."):"Result: "+score+" out of 6 correct. "+(score===6?"Excellent work!":"Review the green answers and try again.");
+        }
+      }));
+    });
+    if(reset)reset.addEventListener("click",()=>{
+      score=0;answered=0;
+      questions.forEach(question=>{
+        question.classList.remove("is-answered");
+        question.querySelectorAll(".grade9-choice").forEach(choice=>{choice.disabled=false;choice.classList.remove("is-right","is-wrong")});
+      });
+      if(result){result.hidden=true;result.textContent=""}
+      updateProgress();
+    });
+    updateProgress();
+  }
   if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",async()=>{try{const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});await registration.update().catch(()=>{});window.setInterval(()=>registration.update().catch(()=>{}),120000);let refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing)return;refreshing=true;window.location.reload()})}catch(_){}});
 })();
